@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="libretto_widget_label">Libretto FSL</string>
+  <string name="libretto_widget_description">Ore di FSL e Orientamento, con accesso rapido alla nuova registrazione.</string>
+</resources>

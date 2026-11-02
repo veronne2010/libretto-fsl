@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Libretto FSL",
+    "slug": "libretto-fsl",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1D4ED8"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "it.librettofsl.app"
+    },
+    "android": {
+      "package": "it.librettofsl.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1D4ED8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "LibrettoWidget",
+              "displayName": "Libretto FSL",
+              "description": "Ore di FSL e Orientamento in un colpo d'occhio",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widget/LibrettoWidget.ios.tsx"
+              }
+            }
+          ]
+        }
+      ],
+      "./plugins/withReleaseSigning"
+    ],
+    "scheme": "librettofsl"
+  }
+}
