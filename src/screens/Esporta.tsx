@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, Switch, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { Text } from '../Text';
 import { Btn, Card, Label, Segmented } from '../ui';
 import { C } from '../theme';
@@ -10,9 +10,9 @@ import { ROWS_PER_PAGE } from '../store';
 export function Esporta({ data, year, metric }: { data: AppData; year: SchoolYear; metric: Metric }) {
   const [duplex, setDuplex] = useState<'single' | 'duplex'>('single');
   const [extra, setExtra] = useState(0);
-  const [stamps, setStamps] = useState(true);
+  const [firma, setFirma] = useState<'timbro' | 'mano'>('timbro');
   const [busy, setBusy] = useState(false);
-  const opts = { duplex: duplex === 'duplex', minPages: extra, metric, stamps };
+  const opts = { duplex: duplex === 'duplex', minPages: extra, metric, stamps: firma === 'timbro' };
   const pages = pagesNeeded(year, extra);
 
   const run = async (fn: () => Promise<unknown>) => {
@@ -38,11 +38,13 @@ export function Esporta({ data, year, metric }: { data: AppData; year: SchoolYea
       </Card>
 
       <Label>Colonna Firma</Label>
+      <Segmented value={firma} onChange={setFirma} options={[{ value: 'timbro', label: 'Timbro' }, { value: 'mano', label: 'A mano, una ad una' }]} />
       <Card>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <Text style={{ color: C.text, flex: 1 }}>Stampa i timbri “firma autografa sostituita a mezzo stampa…” e “Firma dello studente” nelle righe compilate.</Text>
-          <Switch value={stamps} onValueChange={setStamps} trackColor={{ true: C.primary }} />
-        </View>
+        <Text style={{ color: C.text }}>
+          {firma === 'timbro'
+            ? 'Su ogni riga compilata viene stampato il timbro «firma autografa sostituita a mezzo stampa ai sensi dell’art. 3 comma 2 del d.lgs. 39/93».'
+            : 'La colonna Firma resta vuota, come nel libretto cartaceo: firmi a mano ogni riga dopo la stampa.'}
+        </Text>
       </Card>
 
       <Label>Pagine di registro</Label>

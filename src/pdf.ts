@@ -11,7 +11,7 @@ export interface PdfOptions {
   /** numero minimo di pagine di registro (le righe in più restano vuote, da compilare a mano) */
   minPages: number;
   metric: Metric;
-  /** stampa i due timbri nella colonna Firma delle righe compilate */
+  /** true = timbro "firma autografa sostituita…" nelle righe compilate; false = colonna Firma vuota, da firmare a mano */
   stamps: boolean;
 }
 
@@ -36,11 +36,7 @@ th { font-weight: 700; height: 5.4mm; }
 .reg td.l { text-align: left; padding: 0 1.5mm; font-size: 3mm; line-height: 1.15; }
 .reg td.tip { line-height: 4.3mm; font-size: 2.9mm; }
 .reg td.firma { position: relative; padding: 0; }
-.st { position: absolute; inset: 0.8mm; display: flex; gap: 1mm; }
-.s1, .s2 { flex: 1; border: 0.15mm solid #1a2f7a; border-radius: 0.8mm; position: relative; overflow: hidden; }
-.s1 { color: #1a2f7a; font-size: 1.95mm; line-height: 2.2mm; text-align: center; padding: 0.3mm 0.6mm; display: flex; align-items: center; justify-content: center; }
-.s2 { color: #000; font-size: 2.2mm; line-height: 2.4mm; padding: 0.5mm 0.8mm; border-color: #000; }
-.s2 .ln { position: absolute; left: 1mm; right: 1mm; bottom: 1.4mm; border-bottom: 0.2mm solid #000; }
+.st { position: absolute; inset: 0.8mm; border: 0.15mm solid #1a2f7a; border-radius: 0.8mm; color: #1a2f7a; font-size: 2.35mm; line-height: 2.7mm; text-align: center; padding: 0.4mm 1.2mm; display: flex; align-items: center; justify-content: center; }
 .pn { position: absolute; bottom: 8mm; font-size: 3.2mm; }
 .sum td, .sum th { height: 6.6mm; text-align: center; font-weight: 400; font-size: 3mm; }
 .sum td.l { text-align: left; padding: 0 1.2mm; }
@@ -74,7 +70,7 @@ function cover(d: AppData, y: SchoolYear): string {
 }
 
 // ---------- Registro ----------
-const STAMPS = `<div class="st"><div class="s1">firma autografa sostituita a mezzo stampa ai sensi dell’art. 3 comma 2 del d.lgs. 39/93</div><div class="s2">Firma dello studente:<span class="ln"></span></div></div>`;
+const STAMP = `<div class="st">firma autografa sostituita a mezzo stampa ai sensi dell’art. 3 comma 2 del d.lgs. 39/93</div>`;
 
 function registerPage(rows: (Entry | null)[], n: number, duplex: boolean, stamps: boolean): string {
   const trs = rows
@@ -84,7 +80,7 @@ function registerPage(rows: (Entry | null)[], n: number, duplex: boolean, stamps
       const o = e.tipologia === 'Orientamento';
       return `<tr><td>${fmtDate(e.data)}</td><td class="l">${esc(cellText(e))}</td>
         <td class="tip">${o ? '[X]' : '[&nbsp;&nbsp;]'} Orientamento<br>${o ? '[&nbsp;&nbsp;]' : '[X]'} FSL</td>
-        <td>${fmtHours(e.oreEffettuate)}</td><td>${fmtHours(e.oreRegistrate)}</td><td class="firma">${stamps ? STAMPS : ''}</td></tr>`;
+        <td>${fmtHours(e.oreEffettuate)}</td><td>${fmtHours(e.oreRegistrate)}</td><td class="firma">${stamps ? STAMP : ''}</td></tr>`;
     })
     .join('');
   const left = duplex && n % 2 === 0;

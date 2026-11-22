@@ -48,7 +48,7 @@ Il tutto **senza account e senza internet**: i dati restano sul tuo telefono.
 - 📊 **Riepilogo automatico** — Orientamento e FSL per Terza, Quarta e Quinta, e monte ore di ogni laboratorio o ente ospitante
 - 🗂️ **Più anni scolastici** — un libretto per anno, con i dati della scuola riportati in automatico
 - 🖨️ **PDF fedele al modello** — A4 orizzontale, stesso layout, stessa impaginazione, font Titillium Web incorporato
-- ✍️ **Timbri nella colonna Firma** — «firma autografa sostituita a mezzo stampa ai sensi dell'art. 3 comma 2 del d.lgs. 39/93» e «Firma dello studente»
+- ✍️ **Firma a scelta** — stampi il timbro «firma autografa sostituita a mezzo stampa ai sensi dell'art. 3 comma 2 del d.lgs. 39/93» su ogni riga, oppure lasci vuota la colonna e firmi a mano una riga alla volta
 - 🔢 **Numerazione per la stampa** — solo fronte (sempre a destra) oppure fronte-retro (dispari a destra, pari a sinistra)
 - 🧩 **Widget per la home** — ore totali, Orientamento e FSL; su Android il pulsante **+** apre la nuova registrazione
 - 🔒 **Privacy** — nessun server, nessun tracciamento, nessuna pubblicità
@@ -73,7 +73,7 @@ Il tutto **senza account e senza internet**: i dati restano sul tuo telefono.
 
 | Copertina | Registro | Riepilogo |
 | :---: | :---: | :---: |
-| <img src="screenshots/copertina.jpg" width="280" alt="Copertina del libretto"> | <img src="screenshots/registro.jpg" width="280" alt="Pagina del registro con i timbri di firma"> | <img src="screenshots/riepilogo.jpg" width="280" alt="Legenda, riepilogo e laboratori"> |
+| <img src="screenshots/copertina.jpg" width="280" alt="Copertina del libretto"> | <img src="screenshots/registro.jpg" width="280" alt="Pagina del registro con il timbro di firma"> | <img src="screenshots/riepilogo.jpg" width="280" alt="Legenda, riepilogo e laboratori"> |
 
 *Pagine del PDF generato dall'app (dati di esempio).*
 
@@ -117,7 +117,7 @@ Il tutto **senza account e senza internet**: i dati restano sul tuo telefono.
 | **1. Frontespizio** | Apri la scheda **Frontespizio** e inserisci i tuoi dati, la classe e il docente tutor. |
 | **2. Registra** | Nella scheda **Registro** tocca **+ Nuova**: scegli FSL o Orientamento, la data, l'ente e le ore. |
 | **3. Controlla** | La scheda **Riepilogo** mostra i totali per classe e le ore di ogni ente. |
-| **4. Stampa** | Nella scheda **PDF** scegli solo fronte o fronte-retro, crea il PDF e condividilo o stampalo. Firma a mano nel riquadro «Firma dello studente». |
+| **4. Stampa** | Nella scheda **PDF** scegli solo fronte o fronte-retro e se stampare il **timbro** di firma oppure firmare **a mano** ogni riga, poi crea il PDF e condividilo o stampalo. |
 
 ---
 
